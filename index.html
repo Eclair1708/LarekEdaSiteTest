@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#C81E1E">
+  <title>Чебуреки &amp; пирожки</title>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F7F5F2;
+      --surface-active: #FFF2F2;
+      --ink: #141414;
+      --ink-muted: #57534E;
+      --line: #E5E1DC;
+      --red: #C81E1E;
+      --red-dark: #A51515;
+      --red-line: #F0B6B6;
+      --white: #FFFFFF;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --max-w: 680px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Шапка с выразительным красным блоком */
+    .hero {
+      background: var(--red);
+      color: var(--white);
+      padding: 28px 0 26px;
+    }
+
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 8.2vw, 3rem);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-meta {
+      margin: 0 0 20px;
+      max-width: 52ch;
+      font-size: 16px;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .hero-hours {
+      display: block;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 20px;
+    }
+
+    .btn-hero {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      color: var(--red-dark);
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-hero:hover {
+      background: #FFF3F3;
+    }
+
+    .btn-hero:active {
+      transform: translateY(1px);
+    }
+
+    .btn-hero:focus-visible {
+      outline-color: var(--white);
+    }
+
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+    }
+
+    .hero-link:focus-visible {
+      outline-color: var(--white);
+    }
+
+    /* Основной контент */
+    main {
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .section {
+      padding: 28px 0 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    /* Списки меню без вложенных карточек */
+    .menu-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .menu-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+      transition: background-color 0.12s ease;
+    }
+
+    .menu-row.is-selected {
+      background: var(--surface-active);
+      margin: 0 -18px;
+      padding: 15px 18px;
+      border-bottom-color: var(--red-line);
+    }
+
+    .item-name {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .item-desc {
+      margin: 4px 0 0;
+      max-width: 50ch;
+      font-size: 14px;
+      line-height: 1.38;
+      color: var(--ink-muted);
+    }
+
+    .item-price-line {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .item-price {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .item-old-price {
+      font-size: 14px;
+      color: var(--ink-muted);
+      text-decoration: line-through;
+    }
+
+    /* Крупный степпер для экрана телефона */
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+
+    .menu-row.is-selected .stepper {
+      background: var(--white);
+      border-color: var(--red-line);
+    }
+
+    .step-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .step-btn:hover:not(:disabled) {
+      background: rgba(20, 20, 20, 0.06);
+    }
+
+    .step-btn:active:not(:disabled) {
+      background: rgba(20, 20, 20, 0.12);
+    }
+
+    .step-btn:disabled {
+      color: #C2BCB5;
+      cursor: default;
+    }
+
+    .step-btn.step-plus {
+      color: var(--red);
+    }
+
+    .step-btn.step-plus:hover {
+      background: var(--surface-active);
+    }
+
+    .step-count {
+      min-width: 28px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .menu-row.is-selected .step-count {
+      color: var(--red-dark);
+    }
+
+    /* Секция чека и связи: единая вертикальная ось без вложенной рамки */
+    .contact-band {
+      margin-top: 32px;
+      padding: 28px 0 30px;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .receipt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 14px 0 10px;
+    }
+
+    .receipt-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .clear-btn {
+      border: 0;
+      background: transparent;
+      padding: 6px 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .clear-btn:hover {
+      color: var(--red-dark);
+    }
+
+    .receipt-empty {
+      margin: 0 0 16px;
+      color: var(--ink-muted);
+      font-size: 15px;
+    }
+
+    .receipt-lines {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .receipt-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+    }
+
+    .receipt-line-sum {
+      font-weight: 700;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .receipt-total {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .receipt-total-label {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .receipt-total-sum {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .receipt-total-sum.has-sum {
+      color: var(--red-dark);
+    }
+
+    /* Кнопки действий */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn-copy {
+      background: var(--white);
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .btn-copy:hover:not(:disabled) {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .btn-copy:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .btn-copy.is-copied {
+      background: #14532D;
+      border-color: #14532D;
+      color: var(--white);
+    }
+
+    .copy-status {
+      min-height: 20px;
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: #14532D;
+      font-weight: 600;
+    }
+
+    .contact-divider {
+      height: 1px;
+      background: var(--line);
+      margin: 20px 0;
+    }
+
+    .contact-heading {
+      margin: 0 0 12px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .contact-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--red-dark);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      border-color: var(--line);
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+    }
+
+    /* Как добраться */
+    .info-list {
+      margin: 10px 0 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .info-row {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .info-label {
+      margin: 0 0 3px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .info-value {
+      margin: 0;
+      max-width: 60ch;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .info-value a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Нижняя плашка суммы на мобильном */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      background: var(--ink);
+      color: var(--white);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 18px calc(10px + env(safe-area-inset-bottom, 0px));
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(100%);
+      transition: transform 0.2s ease, opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .sticky-bar.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .sticky-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sticky-sum {
+      display: flex;
+      flex-direction: column;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sticky-count {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .sticky-amount {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .sticky-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      background: var(--red);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .sticky-cta:hover {
+      background: var(--red-dark);
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-top: 32px;
+      padding: 18px 0 10px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    footer a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (min-width: 600px) {
+      .hero {
+        padding: 40px 0 34px;
+      }
+
+      .section {
+        padding-top: 34px;
+      }
+
+      .contact-band {
+        margin-top: 38px;
+        padding: 34px 0 36px;
+      }
+
+      .menu-row.is-selected {
+        margin: 0 -14px;
+        padding: 15px 14px;
+        border-radius: var(--radius-sm);
+      }
+
+      .contact-actions.has-multi {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact-actions.has-multi .btn-call {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .sticky-bar, .btn, .btn-hero, .menu-row {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <h1 class="hero-title" id="brandTitle">Чебуреки &amp; пирожки</h1>
+      <p class="hero-meta">
+        <span class="hero-hours" id="heroHours"></span>
+        <span id="heroAddress"></span>
+      </p>
+      <div class="hero-actions">
+        <a class="btn-hero" href="#contact">Заказать / Связаться</a>
+        <a class="hero-link" id="heroMapsLink" href="#" target="_blank" rel="noopener noreferrer">Яндекс Карты</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" aria-labelledby="setsHeading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="setsHeading">Наборы</h2>
+        </div>
+        <div class="menu-list" id="setsList"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="itemsHeading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="itemsHeading">По штукам</h2>
+        </div>
+        <div class="menu-list" id="itemsList"></div>
+      </div>
+    </section>
+
+    <section class="contact-band" id="contact" aria-labelledby="contactHeading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="contactHeading">Заказать / Связаться</h2>
+        </div>
+
+        <div class="receipt-head">
+          <h3 class="receipt-title">Чек</h3>
+          <button type="button" class="clear-btn" id="clearReceipt" hidden>Очистить</button>
+        </div>
+
+        <p class="receipt-empty" id="receiptEmpty">Пока ничего не выбрано.</p>
+        <ul class="receipt-lines" id="receiptLines" hidden></ul>
+
+        <div class="receipt-total">
+          <span class="receipt-total-label">Итого</span>
+          <strong class="receipt-total-sum" id="receiptTotal">0 ₽</strong>
+        </div>
+
+        <button type="button" class="btn btn-copy" id="copyReceipt" disabled>Скопировать чек</button>
+        <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+
+        <div class="contact-divider" aria-hidden="true"></div>
+
+        <h3 class="contact-heading">Позвонить или написать</h3>
+        <div class="contact-actions" id="contactActions"></div>
+      </div>
+    </section>
+
+    <section class="section" id="location" aria-labelledby="locationHeading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="locationHeading">Как добраться</h2>
+        </div>
+        <dl class="info-list">
+          <div class="info-row">
+            <dt class="info-label">Адрес</dt>
+            <dd class="info-value" id="infoAddress"></dd>
+          </div>
+          <div class="info-row">
+            <dt class="info-label">Режим работы</dt>
+            <dd class="info-value" id="infoHours"></dd>
+          </div>
+          <div class="info-row">
+            <dt class="info-label">Телефон</dt>
+            <dd class="info-value"><a id="infoPhoneLink" href="#"></a></dd>
+          </div>
+          <div class="info-row">
+            <dt class="info-label">Карта</dt>
+            <dd class="info-value"><a id="locationMapsLink" href="#" target="_blank" rel="noopener noreferrer">Маршрут в Яндекс Картах</a></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="container">
+      <footer>
+        <span id="footerNote"></span>
+        <a id="footerBotLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Бот в MAX</a>
+      </footer>
+    </div>
+  </main>
+
+  <div class="sticky-bar" id="stickyBar" aria-hidden="true">
+    <div class="sticky-inner">
+      <div class="sticky-sum">
+        <span class="sticky-count" id="stickyCount">0 поз.</span>
+        <strong class="sticky-amount" id="stickyAmount">0 ₽</strong>
+      </div>
+      <a class="sticky-cta" href="#contact">К чеку</a>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       ЕДИНЫЙ БЛОК НАСТРОЕК (CONFIG)
+       Редактируйте цены, контакты и ссылки только здесь.
+       Пустые ссылки на мессенджеры автоматически скрываются со страницы.
+       ========================================================================= */
+    const CONFIG = {
+      brand: 'Чебуреки & пирожки',
+      address: 'трасса Кочубей — Зеленокумск — Минеральные Воды в сторону Георгиевска, поворот на х. Кирова за аркой «Платон»',
+      hours: 'ежедневно, 07:00–18:00',
+      phone: '+7 (988) 854-29-95',
+      mapsUrl: 'https://yandex.ru/maps/org/chebureki_pirozhki/93346589937/?ll=43.261624%2C44.238026&z=16',
+      botUrl: 'https://max.ru/id263009610708_bot',
+
+      // --- Заполнить перед публикацией ---
+      // Ссылка на личный чат владельца в MAX (например: 'https://max.ru/u/...')
+      ownerMaxUrl: '',
+      // Опционально: ссылка на Telegram (например: 'https://t.me/username')
+      telegramUrl: '',
+      // Опционально: ссылка на WhatsApp (например: 'https://wa.me/79888542995')
+      whatsappUrl: '',
+      // HTTPS-адрес опубликованной страницы (для справки; используется в bot/bot.js)
+      miniAppUrl: '',
+
+      // Наборы (временные цены)
+      sets: [
+        { id: 'vput', name: '«В путь»', desc: 'Чебурек, горячий чай в термостакане и влажная салфетка', price: 290, oldPrice: null },
+        { id: 'dalnoboy', name: '«Дальнобой»', desc: '2 чебурека, 3 пирожка и чай 0,5\u00A0л', price: 590, oldPrice: 680 },
+        { id: 'kchayu', name: '«К чаю»', desc: '3 горячих пирожка на выбор: солёные или сладкие', price: 240, oldPrice: null }
+      ],
+
+      // Позиции по штукам (временные цены)
+      items: [
+        { id: 'cheburek', name: 'Чебурек мясной', price: 190 },
+        { id: 'pirojok_savory', name: 'Пирожок с капустой / картошкой', price: 75 },
+        { id: 'pirojok_sweet', name: 'Пирожок сладкий', price: 80 },
+        { id: 'tea', name: 'Чай', price: 70 }
+      ]
+    };
+    /* =========================== КОНЕЦ CONFIG ================================ */
+
+    (function () {
+      'use strict';
+
+      // Сигнал готовности для MAX Mini App (безопасно игнорируется в обычном браузере)
+      try {
+        if (window.WebApp && typeof window.WebApp.ready === 'function') {
+          window.WebApp.ready();
+        }
+      } catch (_) {}
+
+      const byId = (id) => document.getElementById(id);
+      const formatMoney = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + '\u00A0₽';
+      const telHref = (phone) => 'tel:' + String(phone).replace(/[^\d+]/g, '');
+      const cleanUrl = (url) => (typeof url === 'string' && /^https?:\/\//i.test(url.trim()) ? url.trim() : '');
+
+      // Все позиции в едином списке для калькулятора (только в памяти текущей вкладки)
+      const catalog = [
+        ...CONFIG.sets.map((s) => ({ ...s, key: 'set:' + s.id, kind: 'set', label: 'Набор ' + s.name })),
+        ...CONFIG.items.map((it) => ({ ...it, key: 'item:' + it.id, kind: 'item', label: it.name }))
+      ];
+      const quantities = Object.create(null);
+      catalog.forEach((entry) => { quantities[entry.key] = 0; });
+
+      // Заполнение статических полей
+      document.title = CONFIG.brand + ' — меню и контакты';
+      byId('brandTitle').textContent = CONFIG.brand;
+      byId('heroHours').textContent = CONFIG.hours;
+      byId('heroAddress').textContent = CONFIG.address;
+      byId('heroMapsLink').href = CONFIG.mapsUrl;
+
+      byId('infoAddress').textContent = CONFIG.address;
+      byId('infoHours').textContent = CONFIG.hours;
+      const phoneLink = byId('infoPhoneLink');
+      phoneLink.textContent = CONFIG.phone;
+      phoneLink.href = telHref(CONFIG.phone);
+      byId('locationMapsLink').href = CONFIG.mapsUrl;
+      byId('footerNote').textContent = CONFIG.brand + ', ' + CONFIG.hours;
+      const botUrl = cleanUrl(CONFIG.botUrl);
+      if (botUrl) {
+        const botLink = byId('footerBotLink');
+        botLink.href = botUrl;
+        botLink.hidden = false;
+      }
+
+      // Построение строк меню
+      function renderMenuList(container, entries) {
+        container.textContent = '';
+        entries.forEach((entry) => {
+          const row = document.createElement('div');
+          row.className = 'menu-row';
+          row.dataset.key = entry.key;
+
+          const info = document.createElement('div');
+          const title = document.createElement('p');
+          title.className = 'item-name';
+          title.textContent = entry.name;
+          info.appendChild(title);
+
+          if (entry.desc) {
+            const desc = document.createElement('p');
+            desc.className = 'item-desc';
+            desc.textContent = entry.desc;
+            info.appendChild(desc);
+          }
+
+          const priceLine = document.createElement('div');
+          priceLine.className = 'item-price-line';
+          const price = document.createElement('span');
+          price.className = 'item-price';
+          price.textContent = formatMoney(entry.price);
+          priceLine.appendChild(price);
+
+          if (entry.oldPrice) {
+            const old = document.createElement('span');
+            old.className = 'item-old-price';
+            old.textContent = formatMoney(entry.oldPrice);
+            priceLine.appendChild(old);
+          }
+          info.appendChild(priceLine);
+
+          const stepper = document.createElement('div');
+          stepper.className = 'stepper';
+
+          const minusBtn = document.createElement('button');
+          minusBtn.type = 'button';
+          minusBtn.className = 'step-btn';
+          minusBtn.textContent = '−';
+          minusBtn.disabled = true;
+          minusBtn.dataset.action = 'dec';
+          minusBtn.dataset.key = entry.key;
+          minusBtn.setAttribute('aria-label', 'Убрать: ' + entry.name);
+
+          const countEl = document.createElement('span');
+          countEl.className = 'step-count';
+          countEl.textContent = '0';
+          countEl.dataset.countFor = entry.key;
+
+          const plusBtn = document.createElement('button');
+          plusBtn.type = 'button';
+          plusBtn.className = 'step-btn step-plus';
+          plusBtn.textContent = '+';
+          plusBtn.dataset.action = 'inc';
+          plusBtn.dataset.key = entry.key;
+          plusBtn.setAttribute('aria-label', 'Добавить: ' + entry.name);
+
+          stepper.append(minusBtn, countEl, plusBtn);
+          row.append(info, stepper);
+          container.appendChild(row);
+        });
+      }
+
+      renderMenuList(byId('setsList'), catalog.filter((e) => e.kind === 'set'));
+      renderMenuList(byId('itemsList'), catalog.filter((e) => e.kind === 'item'));
+
+      // Построение кнопок прямой связи (пустые слоты скрыты)
+      function renderContacts() {
+        const container = byId('contactActions');
+        container.textContent = '';
+
+        const links = [
+          { label: 'Позвонить ' + CONFIG.phone, href: telHref(CONFIG.phone), cls: 'btn btn-primary btn-call', external: false }
+        ];
+
+        const ownerMax = cleanUrl(CONFIG.ownerMaxUrl);
+        if (ownerMax) {
+          links.push({ label: 'Написать в MAX', href: ownerMax, cls: 'btn btn-secondary', external: true });
+        }
+
+        const telegram = cleanUrl(CONFIG.telegramUrl);
+        if (telegram) {
+          links.push({ label: 'Написать в Telegram', href: telegram, cls: 'btn btn-secondary', external: true });
+        }
+
+        const whatsapp = cleanUrl(CONFIG.whatsappUrl);
+        if (whatsapp) {
+          links.push({ label: 'Написать в WhatsApp', href: whatsapp, cls: 'btn btn-secondary', external: true });
+        }
+
+        const maps = cleanUrl(CONFIG.mapsUrl);
+        if (maps) {
+          links.push({ label: 'Маршрут в Яндекс Картах', href: maps, cls: 'btn btn-secondary', external: true });
+        }
+
+        if (links.length > 2) {
+          container.classList.add('has-multi');
+        }
+
+        links.forEach((item) => {
+          const a = document.createElement('a');
+          a.className = item.cls;
+          a.href = item.href;
+          a.textContent = item.label;
+          if (item.external) {
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+          }
+          container.appendChild(a);
+        });
+      }
+
+      renderContacts();
+
+      // Калькулятор чека и обновление интерфейса
+      const receiptEmpty = byId('receiptEmpty');
+      const receiptLines = byId('receiptLines');
+      const receiptTotal = byId('receiptTotal');
+      const clearBtn = byId('clearReceipt');
+      const copyBtn = byId('copyReceipt');
+      const copyStatus = byId('copyStatus');
+      const stickyBar = byId('stickyBar');
+      const stickyCount = byId('stickyCount');
+      const stickyAmount = byId('stickyAmount');
+      let contactInView = false;
+      let copyTimer = null;
+
+      function getSelected() {
+        return catalog
+          .filter((entry) => quantities[entry.key] > 0)
+          .map((entry) => ({
+            entry,
+            qty: quantities[entry.key],
+            sum: quantities[entry.key] * entry.price
+          }));
+      }
+
+      function updateStickyVisibility(totalQty) {
+        const show = totalQty > 0 && !contactInView;
+        stickyBar.classList.toggle('is-visible', show);
+        stickyBar.setAttribute('aria-hidden', show ? 'false' : 'true');
+      }
+
+      function syncUI() {
+        const selected = getSelected();
+        let totalSum = 0;
+        let totalQty = 0;
+
+        catalog.forEach((entry) => {
+          const q = quantities[entry.key];
+          totalSum += q * entry.price;
+          totalQty += q;
+
+          const row = document.querySelector('.menu-row[data-key="' + entry.key + '"]');
+          if (!row) return;
+          row.classList.toggle('is-selected', q > 0);
+          const countEl = row.querySelector('[data-count-for="' + entry.key + '"]');
+          const decBtn = row.querySelector('button[data-action="dec"]');
+          if (countEl) countEl.textContent = String(q);
+          if (decBtn) decBtn.disabled = q === 0;
+        });
+
+        receiptLines.textContent = '';
+        if (selected.length === 0) {
+          receiptEmpty.hidden = false;
+          receiptLines.hidden = true;
+          clearBtn.hidden = true;
+          copyBtn.disabled = true;
+        } else {
+          receiptEmpty.hidden = true;
+          receiptLines.hidden = false;
+          clearBtn.hidden = false;
+          copyBtn.disabled = false;
+
+          selected.forEach(({ entry, qty, sum }) => {
+            const li = document.createElement('li');
+            li.className = 'receipt-line';
+
+            const left = document.createElement('span');
+            left.textContent = entry.label + ' × ' + qty;
+
+            const right = document.createElement('span');
+            right.className = 'receipt-line-sum';
+            right.textContent = formatMoney(sum);
+
+            li.append(left, right);
+            receiptLines.appendChild(li);
+          });
+        }
+
+        receiptTotal.textContent = formatMoney(totalSum);
+        receiptTotal.classList.toggle('has-sum', totalSum > 0);
+        stickyCount.textContent = totalQty + ' шт.';
+        stickyAmount.textContent = formatMoney(totalSum);
+        updateStickyVisibility(totalQty);
+      }
+
+      function resetCopyState() {
+        clearTimeout(copyTimer);
+        copyBtn.classList.remove('is-copied');
+        copyBtn.textContent = 'Скопировать чек';
+        copyStatus.textContent = '';
+      }
+
+      function handleMenuClick(event) {
+        const btn = event.target.closest('button[data-action]');
+        if (!btn) return;
+        const key = btn.dataset.key;
+        if (!(key in quantities)) return;
+
+        const delta = btn.dataset.action === 'inc' ? 1 : -1;
+        quantities[key] = Math.max(0, Math.min(30, quantities[key] + delta));
+        resetCopyState();
+        syncUI();
+      }
+
+      byId('setsList').addEventListener('click', handleMenuClick);
+      byId('itemsList').addEventListener('click', handleMenuClick);
+
+      clearBtn.addEventListener('click', () => {
+        catalog.forEach((entry) => { quantities[entry.key] = 0; });
+        resetCopyState();
+        syncUI();
+      });
+
+      function buildReceiptText() {
+        const selected = getSelected();
+        if (!selected.length) return '';
+        const totalSum = selected.reduce((acc, item) => acc + item.sum, 0);
+        const lines = selected.map(({ entry, qty, sum }) =>
+          '• ' + entry.label + ' × ' + qty + ' — ' + sum + ' ₽'
+        );
+        return CONFIG.brand + '\n' + lines.join('\n') + '\nИтого: ' + totalSum + ' ₽';
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (_) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function showCopyFeedback(ok) {
+        clearTimeout(copyTimer);
+        if (ok) {
+          copyBtn.classList.add('is-copied');
+          copyBtn.textContent = 'Скопировано';
+          copyStatus.textContent = 'Скопировано. Можно вставить в чат.';
+          copyTimer = setTimeout(() => {
+            copyBtn.classList.remove('is-copied');
+            copyBtn.textContent = 'Скопировать чек';
+          }, 2400);
+        } else {
+          copyStatus.textContent = 'Скопировать не получилось. Состав можно продиктовать по телефону.';
+        }
+      }
+
+      copyBtn.addEventListener('click', async () => {
+        const text = buildReceiptText();
+        if (!text) return;
+
+        let copied = false;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          try {
+            await navigator.clipboard.writeText(text);
+            copied = true;
+          } catch (_) {
+            copied = fallbackCopy(text);
+          }
+        } else {
+          copied = fallbackCopy(text);
+        }
+        showCopyFeedback(copied);
+      });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          contactInView = entries.some((e) => e.isIntersecting);
+          const totalQty = catalog.reduce((acc, entry) => acc + quantities[entry.key], 0);
+          updateStickyVisibility(totalQty);
+        }, { threshold: 0.15 });
+        observer.observe(byId('contact'));
+      }
+
+      syncUI();
+    })();
+  </script>
+</body>
+</html>
