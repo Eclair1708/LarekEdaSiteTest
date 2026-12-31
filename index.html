@@ -513,6 +513,16 @@
       background: var(--red-dark);
     }
 
+    .btn-max {
+      background: linear-gradient(135deg, #2F6BFF 0%, #6D3BF5 100%);
+      color: var(--white);
+      border-color: transparent;
+    }
+
+    .btn-max:hover {
+      background: linear-gradient(135deg, #2558DB 0%, #5B2ED6 100%);
+    }
+
     .btn-secondary {
       background: var(--white);
       border-color: var(--line);
@@ -816,7 +826,7 @@
 
       // --- Заполнить перед публикацией ---
       // Ссылка на личный чат владельца в MAX (например: 'https://max.ru/u/...')
-      ownerMaxUrl: '',
+      ownerMaxUrl: 'https://max.ru/u/f9LHodD0cOInD7CZScNBziBM0rsrHZAt3OMqJ8i7UQwsp7t7XeO50R54fM8',
       // Опционально: ссылка на Telegram (например: 'https://t.me/username')
       telegramUrl: '',
       // Опционально: ссылка на WhatsApp (например: 'https://wa.me/79888542995')
@@ -840,7 +850,7 @@
         },
         {
           id: 'pirozhki',
-          title: 'Пирожки жареные и печёные',
+          title: 'Пирожки',
           items: [
             { id: 'pirozhok_liver_potato', name: 'Пирожок с печенью и картофелем', price: 70 },
             { id: 'pirozhok_potato', name: 'Пирожок с картофелем', price: 60 },
@@ -851,7 +861,7 @@
         },
         {
           id: 'drinks',
-          title: 'Кофе с собой Nescafe и чай',
+          title: 'Кофе и чай',
           items: [
             { id: 'black_coffee', name: 'Чёрный кофе 200 мл', price: 80 },
             { id: 'milk_coffee', name: 'Кофе с молоком 200 мл', price: 90 },
@@ -1020,9 +1030,9 @@
           { label: 'Позвонить ' + CONFIG.phone, href: telHref(CONFIG.phone), cls: 'btn btn-primary btn-call', external: false }
         ];
 
-        const ownerMax = cleanUrl(CONFIG.ownerMaxUrl);
+        const ownerMax = cleanUrl(CONFIG.ownerMaxUrl) || cleanUrl(CONFIG.botUrl);
         if (ownerMax) {
-          links.push({ label: 'Написать в MAX', href: ownerMax, cls: 'btn btn-secondary', external: true });
+          links.push({ label: 'Написать в MAX', href: ownerMax, cls: 'btn btn-max', external: true });
         }
 
         const telegram = cleanUrl(CONFIG.telegramUrl);
@@ -1161,8 +1171,7 @@
         syncUI();
       }
 
-      byId('setsList').addEventListener('click', handleMenuClick);
-      byId('itemsList').addEventListener('click', handleMenuClick);
+      byId('menuSections').addEventListener('click', handleMenuClick);
 
       clearBtn.addEventListener('click', () => {
         catalog.forEach((entry) => { quantities[entry.key] = 0; });
