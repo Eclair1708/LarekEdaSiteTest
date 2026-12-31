@@ -725,23 +725,7 @@
   </header>
 
   <main>
-    <section class="section" aria-labelledby="setsHeading">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title" id="setsHeading">Наборы</h2>
-        </div>
-        <div class="menu-list" id="setsList"></div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="itemsHeading">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title" id="itemsHeading">По штукам</h2>
-        </div>
-        <div class="menu-list" id="itemsList"></div>
-      </div>
-    </section>
+    <div id="menuSections"></div>
 
     <section class="contact-band" id="contact" aria-labelledby="contactHeading">
       <div class="container">
@@ -840,19 +824,47 @@
       // HTTPS-адрес опубликованной страницы (для справки; используется в bot/bot.js)
       miniAppUrl: 'https://eclair1708.github.io/LarekEdaSiteTest/',
 
-      // Наборы (временные цены)
-      sets: [
-        { id: 'vput', name: '«В путь»', desc: 'Чебурек, горячий чай в термостакане и влажная салфетка', price: 290, oldPrice: null },
-        { id: 'dalnoboy', name: '«Дальнобой»', desc: '2 чебурека, 3 пирожка и чай 0,5\u00A0л', price: 590, oldPrice: 680 },
-        { id: 'kchayu', name: '«К чаю»', desc: '3 горячих пирожка на выбор: солёные или сладкие', price: 240, oldPrice: null }
-      ],
-
-      // Позиции по штукам (временные цены)
-      items: [
-        { id: 'cheburek', name: 'Чебурек мясной', price: 190 },
-        { id: 'pirojok_savory', name: 'Пирожок с капустой / картошкой', price: 75 },
-        { id: 'pirojok_sweet', name: 'Пирожок сладкий', price: 80 },
-        { id: 'tea', name: 'Чай', price: 70 }
+      // Меню по категориям
+      menu: [
+        {
+          id: 'chebureki',
+          title: 'Чебуреки',
+          items: [
+            { id: 'cheburek_beef_cheese', name: 'Чебурек с мясом (говядина, сыр)', price: 170 },
+            { id: 'cheburek_beef', name: 'Чебурек с мясом (говядина)', price: 160 },
+            { id: 'cheburek_chicken', name: 'Чебурек с мясом (курица)', price: 160 },
+            { id: 'cheburek_cheese', name: 'Чебурек с сыром', price: 150 },
+            { id: 'cheburek_potato_cheese', name: 'Чебурек картофель с сыром', price: 150 },
+            { id: 'belyash_beef', name: 'Беляш с мясом (говядина)', price: 110 }
+          ]
+        },
+        {
+          id: 'pirozhki',
+          title: 'Пирожки жареные и печёные',
+          items: [
+            { id: 'pirozhok_liver_potato', name: 'Пирожок с печенью и картофелем', price: 70 },
+            { id: 'pirozhok_potato', name: 'Пирожок с картофелем', price: 60 },
+            { id: 'pirozhok_cabbage', name: 'Пирожок с капустой', price: 60 },
+            { id: 'pirozhok_egg_onion', name: 'Пирожок с яйцом и луком', price: 60 },
+            { id: 'sosiska_v_teste', name: 'Сосиска в тесте', price: 80 }
+          ]
+        },
+        {
+          id: 'drinks',
+          title: 'Кофе с собой Nescafe и чай',
+          items: [
+            { id: 'black_coffee', name: 'Чёрный кофе 200 мл', price: 80 },
+            { id: 'milk_coffee', name: 'Кофе с молоком 200 мл', price: 90 },
+            { id: 'americano', name: 'Американо 200 мл', price: 90 },
+            { id: 'espresso', name: 'Эспрессо зерновой 50 мл', price: 80 },
+            { id: 'cappuccino', name: 'Капучино зерновой 200 мл', price: 100 },
+            { id: 'latte', name: 'Латте 200 мл', price: 100 },
+            { id: 'mochaccino', name: 'Мокачино 200 мл', price: 100 },
+            { id: 'hot_chocolate', name: 'Горячий шоколад 200 мл', price: 100 },
+            { id: 'tea', name: 'Чай (чёрный, зелёный)', price: 60 },
+            { id: 'coffee_3in1', name: 'Кофе со сливками 3 в 1', price: 70 }
+          ]
+        }
       ]
     };
     /* =========================== КОНЕЦ CONFIG ================================ */
@@ -873,10 +885,14 @@
       const cleanUrl = (url) => (typeof url === 'string' && /^https?:\/\//i.test(url.trim()) ? url.trim() : '');
 
       // Все позиции в едином списке для калькулятора (только в памяти текущей вкладки)
-      const catalog = [
-        ...CONFIG.sets.map((s) => ({ ...s, key: 'set:' + s.id, kind: 'set', label: 'Набор ' + s.name })),
-        ...CONFIG.items.map((it) => ({ ...it, key: 'item:' + it.id, kind: 'item', label: it.name }))
-      ];
+      const catalog = CONFIG.menu.flatMap((category) =>
+        category.items.map((it) => ({
+          ...it,
+          categoryId: category.id,
+          key: category.id + ':' + it.id,
+          label: it.name
+        }))
+      );
       const quantities = Object.create(null);
       catalog.forEach((entry) => { quantities[entry.key] = 0; });
 
@@ -968,8 +984,32 @@
         });
       }
 
-      renderMenuList(byId('setsList'), catalog.filter((e) => e.kind === 'set'));
-      renderMenuList(byId('itemsList'), catalog.filter((e) => e.kind === 'item'));
+      const menuSections = byId('menuSections');
+      menuSections.textContent = '';
+      CONFIG.menu.forEach((category) => {
+        const section = document.createElement('section');
+        section.className = 'section';
+        section.setAttribute('aria-labelledby', 'heading-' + category.id);
+
+        const container = document.createElement('div');
+        container.className = 'container';
+
+        const head = document.createElement('div');
+        head.className = 'section-head';
+        const title = document.createElement('h2');
+        title.className = 'section-title';
+        title.id = 'heading-' + category.id;
+        title.textContent = category.title;
+        head.appendChild(title);
+
+        const list = document.createElement('div');
+        list.className = 'menu-list';
+        renderMenuList(list, catalog.filter((e) => e.categoryId === category.id));
+
+        container.append(head, list);
+        section.appendChild(container);
+        menuSections.appendChild(section);
+      });
 
       // Построение кнопок прямой связи (пустые слоты скрыты)
       function renderContacts() {
