@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#C81E1E">
+  <meta name="theme-color" content="#8F1418">
   <title>Чебуреки &amp; пирожки</title>
   <style>
     :root {
@@ -62,56 +62,98 @@
       padding: 0 18px;
     }
 
-    /* Шапка с выразительным красным блоком */
+    /* Шапка с фото-баннером и выразительным красным свечением слева */
     .hero {
-      background: var(--red);
+      position: relative;
+      overflow: hidden;
+      background-color: #1A1018;
+      background-image:
+        radial-gradient(circle at 0% 50%, rgba(196, 18, 24, 0.72) 0%, rgba(140, 14, 20, 0.28) 38%, rgba(20, 12, 20, 0) 70%),
+        linear-gradient(
+          98deg,
+          rgba(22, 12, 20, 0.86) 0%,
+          rgba(22, 12, 20, 0.74) 48%,
+          rgba(18, 12, 20, 0.38) 100%
+        ),
+        url('./banner-bg.jpg');
+      background-size: cover;
+      background-position: 78% center;
       color: var(--white);
-      padding: 28px 0 26px;
+      padding: 32px 0 30px;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 440px;
     }
 
     .hero-title {
-      margin: 0 0 10px;
-      font-size: clamp(2rem, 8.2vw, 3rem);
+      margin: 0 0 14px;
+      font-size: clamp(2.1rem, 8.8vw, 3.1rem);
       font-weight: 800;
       line-height: 1.02;
       letter-spacing: -0.03em;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
     }
 
-    .hero-meta {
-      margin: 0 0 20px;
-      max-width: 52ch;
+    .hero-hours-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 10px;
       font-size: 16px;
-      line-height: 1.4;
-      color: rgba(255, 255, 255, 0.92);
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--white);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
     }
 
-    .hero-hours {
-      display: block;
-      font-weight: 600;
-      color: var(--white);
-      margin-bottom: 4px;
+    .hero-icon {
+      flex: 0 0 auto;
+      width: 20px;
+      height: 20px;
+      color: #FF3B30;
+      filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45));
+    }
+
+    .hero-address {
+      margin: 0 0 22px;
+      max-width: 42ch;
+      font-size: 14px;
+      line-height: 1.42;
+      color: rgba(255, 255, 255, 0.86);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px 20px;
+      gap: 12px 18px;
     }
 
     .btn-hero {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 9px;
       min-height: 48px;
-      padding: 0 22px;
-      border-radius: var(--radius-sm);
+      padding: 0 24px;
+      border-radius: 999px;
       background: var(--white);
       color: var(--red-dark);
       font-weight: 700;
       font-size: 16px;
       text-decoration: none;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
       transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-hero svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
     }
 
     .btn-hero:hover {
@@ -129,10 +171,16 @@
     .hero-link {
       display: inline-flex;
       align-items: center;
+      gap: 7px;
       min-height: 44px;
       color: var(--white);
       font-weight: 600;
       font-size: 15px;
+      text-decoration: none;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-link-text {
       text-decoration: underline;
       text-underline-offset: 4px;
       text-decoration-thickness: 1.5px;
@@ -596,7 +644,18 @@
 
     @media (min-width: 600px) {
       .hero {
-        padding: 40px 0 34px;
+        padding: 46px 0 42px;
+        background-image:
+          radial-gradient(circle at 0% 50%, rgba(204, 18, 24, 0.78) 0%, rgba(140, 14, 20, 0.25) 34%, rgba(20, 12, 20, 0) 64%),
+          linear-gradient(
+            95deg,
+            rgba(22, 12, 20, 0.78) 0%,
+            rgba(22, 12, 20, 0.56) 38%,
+            rgba(18, 12, 20, 0.16) 66%,
+            rgba(16, 12, 16, 0.04) 100%
+          ),
+          url('./banner-bg.jpg');
+        background-position: 72% center;
       }
 
       .section {
@@ -636,14 +695,31 @@
 <body>
   <header class="hero">
     <div class="container">
-      <h1 class="hero-title" id="brandTitle">Чебуреки &amp; пирожки</h1>
-      <p class="hero-meta">
-        <span class="hero-hours" id="heroHours"></span>
-        <span id="heroAddress"></span>
-      </p>
-      <div class="hero-actions">
-        <a class="btn-hero" href="#contact">Заказать / Связаться</a>
-        <a class="hero-link" id="heroMapsLink" href="#" target="_blank" rel="noopener noreferrer">Яндекс Карты</a>
+      <div class="hero-inner">
+        <h1 class="hero-title" id="brandTitle">Чебуреки &amp; пирожки</h1>
+        <p class="hero-hours-row">
+          <svg class="hero-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"/>
+            <path d="M12 7v5l3.2 2"/>
+          </svg>
+          <span id="heroHours"></span>
+        </p>
+        <p class="hero-address" id="heroAddress"></p>
+        <div class="hero-actions">
+          <a class="btn-hero" href="#contact">
+            <span>Заказать / Связаться</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="m13 6 6 6-6 6"/>
+            </svg>
+          </a>
+          <a class="hero-link" id="heroMapsLink" href="#" target="_blank" rel="noopener noreferrer">
+            <svg class="hero-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.5a7.25 7.25 0 0 0-7.25 7.25c0 5.05 6.32 10.95 6.6 11.2a.95.95 0 0 0 1.3 0c.28-.25 6.6-6.15 6.6-11.2A7.25 7.25 0 0 0 12 2.5Zm0 10a2.75 2.75 0 1 1 0-5.5 2.75 2.75 0 0 1 0 5.5Z"/>
+            </svg>
+            <span class="hero-link-text">Яндекс Карты</span>
+          </a>
+        </div>
       </div>
     </div>
   </header>
@@ -762,7 +838,7 @@
       // Опционально: ссылка на WhatsApp (например: 'https://wa.me/79888542995')
       whatsappUrl: '',
       // HTTPS-адрес опубликованной страницы (для справки; используется в bot/bot.js)
-      miniAppUrl: '',
+      miniAppUrl: 'https://eclair1708.github.io/LarekEdaSiteTest/',
 
       // Наборы (временные цены)
       sets: [
